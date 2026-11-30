@@ -51,7 +51,7 @@ Kunskap uppstår hos en person när den kan förstå och ta till sig information
 Syftet med studierokollen är att snabbt visa för studenter vilken ljudnivå det är på olika platser i biblioteket på MDU Eskilstuna. Det ska ge dem kunskap om var det finns en studieplats som passar just deras arbete. Detta ska göras med ett human centered design-perspektiv för att skapa bästa möjliga användarupplevelse. 
 
 ## 5. Avgränsningar 
-* Mäter och visar endast studieplatser i biblioteket på MDU Eskilstuna.
+* Mäter och visar endast studieplatser i biblioteket på MDU Eskilstuna våning 2.
 * Ljudnivån visas genom färger, grön, orange och röd, tillsammans med ikoner.
 * Mäter ljudnivån efter mänskligt tal.
 * Spelar inte in ljud.
