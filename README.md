@@ -52,10 +52,15 @@ Syftet med studierokollen är att snabbt visa för studenter vilken ljudnivå de
 
 ## 5. Avgränsningar 
 * Mäter och visar endast studieplatser i biblioteket på MDU Eskilstuna våning 2.
-* Ljudnivån visas genom färger, grön, orange och röd, tillsammans med ikoner.
-* Mäter ljudnivån efter mänskligt tal.
+* Ljudnivån visas genom färger, grön, orange och röd.
+* Mäter ljudnivån.
 * Spelar inte in ljud.
 * Mäter och visar inte hur många som befinner sig på platsen.
 
 ## 6. Förslag på visualiseringar 
-* En karta med olika cirklar, som representerar olika studieplatser, och som byter färg efter aktuell ljudnivå på platsen. Klickar man på en cirkel får man fram en ruta som visar en ikon som symboliserar ljudnivån samt en text likt: "passande för grupparbete". Ett kryss i hörnet av rutan finns för att kunna stänga ner den. 
+* En karta över biblioteket med olika cirklar som visar studieplatser där ljudnivån mäts. Dessa byter färg efter aktuell ljudnivå på platsen. Detta för att visa för studenter hur ljudnivån är på olika platser och därigenom får de kunskap om vilken plats som passar dem.  
+![](https://github.com/Bella404/Projekt1-Grupp2/blob/409af938099a2eee9063316bd529013e890532c0/20261130_134315.jpg)
+
+
+
+
