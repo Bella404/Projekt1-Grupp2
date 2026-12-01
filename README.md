@@ -71,6 +71,19 @@ För att visualiseringen även ska fungera för färgblinda användare kombinera
 
 ![Skiss för visualisering av Ramin](skiss-ramin.png)
 
+### Förslag 3 (Idris): var och när är det lugnt?
+En visualisering som visar både *var* och *när* det är lugnt i biblioteket plan 2.
+
+**Topplista:** Överst rangordnas studieplatserna från tystast till mest högljudd just nu, så att studenten direkt ser vart den ska gå utan att behöva tolka en karta.
+
+**Tid- och platsmatris:** Varje rad är en studieplats och varje kolumn en timme under dagen. Rutorna färgas efter ljudnivån: grönt under 45 dB (tyst plugg), gult 45–60 dB (grupparbete) och rött över 60 dB (högljutt). Den röda ramen markerar aktuell tid. På så sätt kan studenten upptäcka mönster, t.ex. att en plats är lugn på morgonen men högljudd mitt på dagen, och planera när och var det passar bäst att plugga.
+
+**Tips:** Längst ner visas automatiskt de bästa tiderna för tyst plugg idag.
+
+Matrisen kan byggas med Chart.js tillägget `chartjs-chart-matrix`. Siffrorna och platsnamnen är testdata.
+
+![Skiss för visualisering av Idris](studiero-kollen-matris.png)
+
 ## 7. Tidsplan
 
 * Onsdag 2/12 - Diskussion om skisser/förslag på visualiseringar. 
