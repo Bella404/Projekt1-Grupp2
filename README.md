@@ -66,7 +66,8 @@ En karta över biblioteket med olika cirklar som visar studieplatser där ljudni
 
 ## 7. Tidsplan
 
-* Fredag 4/12 - Presentation av vilket bibliotek vi ska använda, hur vi tänker att visualiseringen ska se ut
+* Onsdag 2/12 - Diskussion om skisser/förslag på visualiseringar. 
+* Fredag 4/12 - Presentation av vilket bibliotek vi ska använda, hur vi tänker att visualiseringen ska se ut.
 * När sensorn har kommit - Börja programmera.
 * Fredag 11/12 -Presentation.
 * Tisdag 15/12 - Projektet ska i stort sett vara klart.
