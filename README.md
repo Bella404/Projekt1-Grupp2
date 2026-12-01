@@ -64,6 +64,13 @@ Därför använder vi samma princip som ett trafikljus:
 En karta över biblioteket med olika cirklar som visar studieplatser där ljudnivån mäts. Dessa byter färg efter aktuell ljudnivå på platsen. Detta för att visa för studenter hur ljudnivån är på olika platser och därigenom får de kunskap om vilken plats som passar dem.  
 ![](https://github.com/Bella404/Projekt1-Grupp2/blob/409af938099a2eee9063316bd529013e890532c0/20261130_134315.jpg)
 
+### Förslag 2 (Ramin):
+En avskalad visualisering i både webb- och appformat med fokus på mycket information och minimalt med brus. Studenten ser direkt aktuell ljudnivå i dB, en kort rekommendation (*"Lugnt just nu – bra för djupfokus"*) samt dagens historik per timme i ett stapeldiagram (Chart.js) med en tydlig gränslinje vid 60 dB.
+
+För att visualiseringen även ska fungera för färgblinda användare kombineras färger alltid med egna former (**cirkel** = Tyst, **fyrkant** = Mellan, **triangel** = Högljutt) och text, samt ett **färgblind-läge** (blå/gul/röd kontrastskala som visas i appformatet).
+
+![Skiss för visualisering av Ramin](skiss-ramin.png)
+
 ## 7. Tidsplan
 
 * Onsdag 2/12 - Diskussion om skisser/förslag på visualiseringar. 
