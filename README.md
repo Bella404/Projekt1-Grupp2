@@ -12,17 +12,6 @@ Vi vill placera små ljudsensorer på olika studieplatser i biblioteket på MDU 
 
 [Länk till sensorn](https://www.amazon.se/-/en/Youmile-Microphone-Sensitivity-Detection-Arduino/dp/B087R83YGB/ref=sr_1_2?crid=3I2ZWGUKWII18&dib=eyJ2IjoiMSJ9.AVZoq8S53bai2Dsq5RT63EM6lL_0rB8aSf-MNRu1NVZ7X38Fy-cSSIhD9jIwaWPfAlR3W6enAvEZh9B4jMOf_2N_iAWwhm2HH3OWTBu_4XIEI8flaEFH1VtrUQDJYSY5hU608vpvu9GXg8Dua3JOVZ35F10HQGOEbDF7o_K7N6HBMl0mw9O_hWSMmdjayizDQH2wlWeqwuew-6gjQI8c4_rEx4WhJSx6XuFPvmUGkZFVK3FFdlP0fgy_19SCtForVvT3jsRItBGcgzZSyF1HNMTA1dtkWf6uiNocQWQ7blE.Bwm_LsnU4Ym782CulaKktGjdSAzbIqFIJcCRDsH_C-s&dib_tag=se&keywords=ljud+sensor+arduino&qid=1795763441&sprefix=ljud+sensor+arduino%2Caps%2C166&sr=8-2)
 
-### Hur visas ljudnivån?
-
-Ljudnivån ska visas på en webbsida. Vi vill göra det så enkelt som möjligt för studenten att förstå, utan att behöva tolka en massa siffror.
-Därför använder vi samma princip som ett trafikljus:
-
-🟢 **Grönt (under 45 dB):** Det är lugnt och tyst. Det passar bra för den som vill plugga ostört och koncentrera sig.
-
-🟡 **Gult (45–60 dB):** Det är lite mer ljud. Folk kanske pratar eller arbetar i grupper. Platsen kan därför passa bättre för grupparbete.
-
-🔴 **Rött (över 60 dB):** Här är det ganska högljutt. Om man behöver lugn och ro kan det vara bättre att välja en annan studieplats.
-
 ### Diagram – Chart.js
 
 Vi vill också använda ett **diagram med Chart.js** som visar hur ljudnivån förändras under dagen och veckan.
@@ -57,10 +46,31 @@ Syftet med studierokollen är att snabbt visa för studenter vilken ljudnivå de
 * Spelar inte in ljud.
 * Mäter och visar inte hur många som befinner sig på platsen.
 
-## 6. Förslag på visualiseringar 
-* En karta över biblioteket med olika cirklar som visar studieplatser där ljudnivån mäts. Dessa byter färg efter aktuell ljudnivå på platsen. Detta för att visa för studenter hur ljudnivån är på olika platser och därigenom får de kunskap om vilken plats som passar dem.  
+## 6. Visualiseringar/gränssnitt 
+Ljudnivån ska visas på en webbsida på ett så enkelt sätt som möjligt. Studenterna ska lätt kunna förstå, utan att behöva tolka en massa siffror.
+Därför använder vi samma princip som ett trafikljus:
+
+🟢 **Grönt (under 45 dB):** Det är lugnt och tyst. Det passar bra för den som vill plugga ostört och koncentrera sig.
+
+🟡 **Gult (45–60 dB):** Det är lite mer ljud. Folk kanske pratar eller arbetar i grupper. Platsen kan därför passa bättre för grupparbete.
+
+🔴 **Rött (över 60 dB):** Här är det ganska högljutt. Om man behöver lugn och ro kan det vara bättre att välja en annan studieplats.
+
+### Bibliotek vi kommer använda under projektet: 
+* Chart.js
+* 
+
+### Ett förslag:
+En karta över biblioteket med olika cirklar som visar studieplatser där ljudnivån mäts. Dessa byter färg efter aktuell ljudnivå på platsen. Detta för att visa för studenter hur ljudnivån är på olika platser och därigenom får de kunskap om vilken plats som passar dem.  
 ![](https://github.com/Bella404/Projekt1-Grupp2/blob/409af938099a2eee9063316bd529013e890532c0/20261130_134315.jpg)
 
+## 7. Tidsplan
 
+* Fredag 4/12 - Presentation av vilket bibliotek vi ska använda, hur vi tänker att visualiseringen ska se ut
+* När sensorn har kommit - Börja programmera.
+* Fredag 11/12 -Presentation.
+* Tisdag 15/12 - Projektet ska i stort sett vara klart.
+* Onsdag 16/12 - Sista chansen att fixa till grejer inför presentationen. 
+* Torsdag 17/12 - Slutpresentation.
 
 
