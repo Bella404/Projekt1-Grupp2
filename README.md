@@ -92,6 +92,19 @@ Matrisen kan byggas med Chart.js tillägget `chartjs-chart-matrix`. Siffrorna oc
 
 ## Slutliga prototypen
 <img width="1290" height="864" alt="HomePage1" src="https://github.com/user-attachments/assets/1fe7a6aa-31ed-4550-9232-d663dd827708" />
+Bilen visar hemsidan på websidan där studenten kan välja vilket rum den vill studera i. Samt en huvudmeny för att kunna välja olika alternativ. Som språk och plats men också karta och annan information.
+
+
+
+<img width="1292" height="855" alt="RoomPage1" src="https://github.com/user-attachments/assets/d8649e4f-196d-4e28-a69a-62ba0a27bfa1" />
+
+Efter studenten har valt rum kommer den kunna se information om området och öppettider samt vilka tiden som rummet är lungna eller högljudda. Finns även en knapp för en karta. 
+
+
+<img width="1282" height="846" alt="MapPage" src="https://github.com/user-attachments/assets/734e7a18-7c10-432e-8f93-1debc31898f0" />
+Detta är en karta över de områden som har aktiva mätningar på hur ljudnivån är och den generella nivån i rummet just nu.
+
+
 
 
 ## 7. Tidsplan
