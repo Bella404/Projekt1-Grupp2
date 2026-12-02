@@ -105,7 +105,8 @@ Efter studenten har valt rum kommer den kunna se information om området och öp
 Detta är en karta över de områden som har aktiva mätningar på hur ljudnivån är och den generella nivån i rummet just nu.
 
 
-Länk till prototyp i figma: <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://embed.figma.com/design/6gzGLba5JVLJqIqpJlTBsS/Prototype-sound-sensors-areas?node-id=0-1&embed-host=share" allowfullscreen></iframe>
+Länk till prototyp i figma: 
+https://embed.figma.com/design/6gzGLba5JVLJqIqpJlTBsS/Prototype-sound-sensors-areas?node-id=0-1&embed-host=share
 
 ## 7. Tidsplan
 
