@@ -91,7 +91,7 @@ Matrisen kan byggas med Chart.js tillägget `chartjs-chart-matrix`. Siffrorna oc
 <img src="studiero-kollen-matris.png" alt="Skiss för visualisering av Idris" width="350">
 
 ## Slutliga prototypen
-<img scr="HomePage1.png">
+<img scr="Prototyp G2 ITE130/HomePage1.png" width="350">
 
 ## 7. Tidsplan
 
