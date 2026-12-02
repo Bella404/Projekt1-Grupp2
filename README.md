@@ -84,11 +84,11 @@ Matrisen kan byggas med Chart.js tillägget `chartjs-chart-matrix`. Siffrorna oc
 
 **Skiss visualisering:**
 
-![Skiss visualisering](handskiss-idris.jpg)
+<img src="handskiss-idris.jpg" alt="Skiss visualisering" width="350">
 
 **Digital version:**
 
-![Skiss för visualisering av Idris](studiero-kollen-matris.png)
+<img src="studiero-kollen-matris.png" alt="Skiss för visualisering av Idris" width="350">
 
 ## 7. Tidsplan
 
