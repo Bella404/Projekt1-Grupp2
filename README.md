@@ -82,6 +82,12 @@ En visualisering som visar både *var* och *när* det är lugnt i biblioteket pl
 
 Matrisen kan byggas med Chart.js tillägget `chartjs-chart-matrix`. Siffrorna och platsnamnen är testdata.
 
+**Skiss visualisering:**
+
+![Skiss visualisering](handskiss-idris.jpg)
+
+**Digital version:**
+
 ![Skiss för visualisering av Idris](studiero-kollen-matris.png)
 
 ## 7. Tidsplan
