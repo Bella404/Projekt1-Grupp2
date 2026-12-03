@@ -90,7 +90,7 @@ Matrisen kan byggas med Chart.js tillägget `chartjs-chart-matrix`. Siffrorna oc
 
 <img src="studiero-kollen-matris.png" alt="Skiss för visualisering av Idris" width="350">
 
-## Slutliga prototypen
+## Slutliga prototypen (Gabriella)
 <img width="1290" height="864" alt="HomePage1" src="https://github.com/user-attachments/assets/1fe7a6aa-31ed-4550-9232-d663dd827708" />
 Bilen visar hemsidan på websidan där studenten kan välja vilket rum den vill studera i. Samt en huvudmeny för att kunna välja olika alternativ. Som språk och plats men också karta och annan information.
 
