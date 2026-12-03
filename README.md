@@ -58,9 +58,8 @@ Därför använder vi samma princip som ett trafikljus:
 
 ### Bibliotek vi kommer använda under projektet: 
 * Chart.js
-* 
 
-### Ett förslag:
+### Förslag 1 (Alice):
 En karta över biblioteket med olika cirklar som visar studieplatser där ljudnivån mäts. Dessa byter färg efter aktuell ljudnivå på platsen. Detta för att visa för studenter hur ljudnivån är på olika platser och därigenom får de kunskap om vilken plats som passar dem.  
 ![](https://github.com/Bella404/Projekt1-Grupp2/blob/409af938099a2eee9063316bd529013e890532c0/20261130_134315.jpg)
 
@@ -113,6 +112,7 @@ https://embed.figma.com/design/6gzGLba5JVLJqIqpJlTBsS/Prototype-sound-sensors-ar
 * Onsdag 2/12 - Diskussion om skisser/förslag på visualiseringar. 
 * Fredag 4/12 - Presentation av vilket bibliotek vi ska använda, hur vi tänker att visualiseringen ska se ut.
 * När sensorn har kommit - Börja programmera.
+*innan vi börjar programmera gränssnittet - Fatta beslut om hur slutliga produkten ska visualiseras. 
 * Fredag 11/12 -Presentation.
 * Tisdag 15/12 - Projektet ska i stort sett vara klart.
 * Onsdag 16/12 - Sista chansen att fixa till grejer inför presentationen. 
