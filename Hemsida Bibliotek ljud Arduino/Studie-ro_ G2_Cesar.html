@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Studie-ro</title>
+    <link rel="stylesheet" href="Studie-ro.css">
+</head>
+<body>
+    <div class="device">
+        <div class="camera"></div>
+
+        <div class="screen">
+            <header>
+                <div class="controls">
+                    <label>
+                        <span class="visually-hidden">Language</span>
+                        <select aria-label="Language">
+                            <option>Language</option>
+                            <option>English</option>
+                            <option>Svenska</option>
+                       
+                        </select>
+                    </label>
+
+                    <label>
+                        <span class="visually-hidden">Location</span>
+                        <select aria-label="Location">
+                            <option>Location</option>
+                            <option>MDU Eskilstuna</option>
+                            
+                        </select>
+                    </label>
+                </div>
+
+                <h1>Studie-ro</h1>
+
+                <nav aria-label="Main navigation">
+                    <a href="Map.html">| Map |</a>
+                    <a href="#home">| Home |</a>
+                    <a href="#about">| About |</a>
+                </nav>
+            </header>
+
+            <main id="home">
+                <p class="instruction">Press on any room to view information</p>
+
+                <section class="rooms" aria-label="Study rooms">
+                    <article class="room-card" tabindex="0">
+                        <a class="room-card" href="BibliotekPage.html">
+                            <img
+                                src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=700&q=85"
+                                alt="Bookshelves in a library">
+                            <div class="room-name">Bibliotek</div>
+                        </a>
+                    </article>
+
+                    <article class="room-card" tabindex="0">
+                        <img
+                            src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=85"
+                            alt="Students studying together">
+                        <div class="room-name">Studierum</div>
+                    </article>
+
+                    <article class="room-card add-room" tabindex="0">
+                        <div class="plus" aria-hidden="true">+</div>
+                        <div class="add-label">Add room</div>
+                    </article>
+                </section>
+            </main>
+        </div>
+
+        <div class="bottom-edge"></div>
+    </div>
+
+    <script>
+        document.querySelectorAll(".room-card").forEach((room) => {
+            room.addEventListener("click", () => {
+                const roomName =
+                    room.querySelector(".room-name")?.textContent || "New room";
+
+                alert(`${roomName} selected.`);
+            });
+
+            room.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    room.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

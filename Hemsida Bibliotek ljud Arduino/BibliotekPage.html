@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bibliotek - Studie-ro</title>
+    <link rel="stylesheet" href="Studie-ro.css">
+</head>
+
+<body>
+        
+    <div class="device">
+        <div class="screen">
+            <header>
+                <div class="controls">
+                    <label>
+                        <span class="visually-hidden">Language</span>
+                        <select aria-label="Language">
+                            <option>Language</option>
+                            <option>English</option>
+                            <option>Svenska</option>
+                          
+                        </select>
+                    </label>
+
+                    <label>
+                        <span class="visually-hidden">Location</span>
+                        <select aria-label="Location">
+                            <option>Location</option>
+                            <option>MDU Eskilstuna</option>
+
+                        </select>
+                    </label>
+                </div>
+
+                <h1>Studie-ro</h1>
+
+                <nav aria-label="Main navigation">
+                    <a href="Map.html">| Map |</a>
+                    <a href="Studie-ro_ G2_Cesar.html">| Home |</a>
+                    <a href="#about">| About |</a>
+                </nav>
+            </header>
+
+            <main>
+                <a class="back-button" href="Studie-ro_ G2_Cesar.html">
+                    Go back
+                </a>
+
+                <p class="instruction">Information om Biblioteket</p>
+
+                <section class="library-grid" aria-label="Library information">
+                    <div class="library-box diagram-box">
+                        <h2>Input diagram</h2>
+
+                        <label for="diagram-upload">Upload a diagram</label>
+                        <input id="diagram-upload" type="file" accept="image/*">
+
+                        <div class="diagram-preview">
+                            <span>Diagram preview</span>
+                        </div>
+                    </div>
+
+                    <div class="library-box">
+                        <h2>Recommended hours to study</h2>
+                        <p>Hours between 12 and 16 happens to be noisy</p>
+                    </div>
+
+                    <div class="library-box">
+                        <h2>Information</h2>
+                        <textarea placeholder="Enter library information..."></textarea>
+                    </div>
+
+                   
+
+                    <div class="library-box">
+                        <h2>Opening hours</h2>
+                        <p>08:00 - 19:00</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

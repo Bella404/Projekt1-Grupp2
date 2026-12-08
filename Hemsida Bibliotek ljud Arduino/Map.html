@@ -1,0 +1,358 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Map - Studie-ro</title>
+
+    <!-- Load the shared stylesheet. -->
+    <link rel="stylesheet" href="Studie-ro.css">
+</head>
+<body>
+    <div class="device">
+        <div class="screen">
+            <header>
+                <!-- Page controls. -->
+                <div class="controls">
+                    <label>
+                        <span class="visually-hidden">Language</span>
+                        <select aria-label="Language">
+                            <option>Language</option>
+                            <option>English</option>
+                            <option>Svenska</option>
+                            <option>Deutsch</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        <span class="visually-hidden">Location</span>
+                        <select aria-label="Location">
+                            <option>Location</option>
+                            <option>Stockholm</option>
+                            <option>Gothenburg</option>
+                            <option>Malmö</option>
+                        </select>
+                    </label>
+                </div>
+
+                <!-- Application title. -->
+                <h1>Studie-ro</h1>
+
+                <!-- Main navigation. -->
+                <nav aria-label="Main navigation">
+                    <a href="Map.html">| Map |</a>
+                    <a href="Studie-ro_ G2_Cesar.html">| Home |</a>
+                    <a href="#about">| About |</a>
+                </nav>
+            </header>
+
+            <main>
+                <!-- Link back to the home page. -->
+                <a class="back-button" href="Studie-ro_ G2_Cesar.html">
+                    Back to Home
+                </a>
+
+                <!-- Page instruction. -->
+                <p class="instruction">Arduino sound measurement</p>
+
+                <!-- White rounded box containing the Arduino information. -->
+                <section
+                    class="arduino-panel"
+                    aria-labelledby="arduino-heading">
+
+                    <!-- Arduino panel heading. -->
+                    <h2 id="arduino-heading">Arduino audio sensor</h2>
+
+                    <!-- Arduino information text. -->
+                    <p class="arduino-description">
+                        Connect the Arduino to display the live sound level.
+                    </p>
+
+                    <!-- White statistics area inside the main panel. -->
+                    <div class="arduino-statistics">
+                        <!-- Current dB statistic. -->
+                        <div class="arduino-db-value" aria-live="polite">
+                            <span id="arduinoDbValue">--</span>
+                            <span class="arduino-db-unit">dB</span>
+                        </div>
+
+                        <!-- Arduino dB meter. -->
+                        <div
+                            id="arduinoMeter"
+                            class="arduino-meter"
+                            role="progressbar"
+                            aria-label="Arduino sound level"
+                            aria-valuemin="0"
+                            aria-valuemax="120"
+                            aria-valuenow="0">
+
+                            <!-- Colored meter level. -->
+                            <div
+                                id="arduinoMeterLevel"
+                                class="arduino-meter-level green">
+                            </div>
+                        </div>
+
+                        <!-- Meter scale. -->
+                        <div class="arduino-meter-scale" aria-hidden="true">
+                            <span>0 dB</span>
+                            <span>60 dB</span>
+                            <span>120 dB</span>
+                        </div>
+                    </div>
+
+                    <!-- Arduino connection controls. -->
+                    <div class="arduino-controls">
+                        <button
+                            id="connectArduinoButton"
+                            class="arduino-button"
+                            type="button">
+                            Connect Arduino
+                        </button>
+
+                        <p
+                            id="arduinoStatus"
+                            class="arduino-status"
+                            role="status">
+                            Not connected
+                        </p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Gets the Arduino connection button.
+        const connectArduinoButton =
+            document.getElementById("connectArduinoButton");
+
+        // Gets the Arduino status element.
+        const arduinoStatus =
+            document.getElementById("arduinoStatus");
+
+        // Gets the Arduino numeric dB value element.
+        const arduinoDbValue =
+            document.getElementById("arduinoDbValue");
+
+        // Gets the Arduino meter element.
+        const arduinoMeter =
+            document.getElementById("arduinoMeter");
+
+        // Gets the colored Arduino meter level.
+        const arduinoMeterLevel =
+            document.getElementById("arduinoMeterLevel");
+
+        // Stores the selected serial port.
+        let arduinoPort = null;
+
+        // Stores the serial reader.
+        let arduinoReader = null;
+
+        // Updates the Arduino connection status.
+        function setArduinoStatus(message, statusClass = "") {
+            // Display the status message.
+            arduinoStatus.textContent = message;
+
+            // Apply the selected status style.
+            arduinoStatus.className =
+                `arduino-status ${statusClass}`;
+        }
+
+        // Updates the Arduino dB value and meter.
+        function updateArduinoMeter(decibels) {
+            // Keep the display value between 0 and 120 dB.
+            const clampedValue = Math.max(0, Math.min(120, decibels));
+
+            // Convert the dB value to a meter percentage.
+            const percentage = (clampedValue / 120) * 100;
+
+            // Display the current dB value.
+            arduinoDbValue.textContent = clampedValue.toFixed(1);
+
+            // Set the meter width.
+            arduinoMeterLevel.style.width = `${percentage}%`;
+
+            // Update the accessible meter value.
+            arduinoMeter.setAttribute(
+                "aria-valuenow",
+                clampedValue.toFixed(1)
+            );
+
+            // Remove the previous meter color.
+            arduinoMeterLevel.classList.remove(
+                "green",
+                "yellow",
+                "red"
+            );
+
+            // Use red for 60 dB and above.
+            if (clampedValue >= 60) {
+                arduinoMeterLevel.classList.add("red");
+            }
+            // Use yellow for 43–59 dB.
+            else if (clampedValue >= 43) {
+                arduinoMeterLevel.classList.add("yellow");
+            }
+            // Use green for 0–42 dB.
+            else {
+                arduinoMeterLevel.classList.add("green");
+            }
+        }
+
+        // Extracts a dB value from one Arduino serial line.
+        function parseArduinoReading(line) {
+            // Remove whitespace from the received line.
+            const trimmedLine = line.trim();
+
+            // Ignore empty lines.
+            if (!trimmedLine) {
+                return null;
+            }
+
+            // Support plain values such as "52.4".
+            const numericValue = Number(trimmedLine);
+
+            if (Number.isFinite(numericValue)) {
+                return numericValue;
+            }
+
+            // Support JSON values such as {"dB":52.4}.
+            try {
+                const jsonValue = JSON.parse(trimmedLine);
+
+                const value =
+                    jsonValue.dB ??
+                    jsonValue.db ??
+                    jsonValue.decibels ??
+                    jsonValue.value;
+
+                const parsedValue = Number(value);
+
+                return Number.isFinite(parsedValue)
+                    ? parsedValue
+                    : null;
+            } catch {
+                // Support text values such as "dB: 52.4".
+                const match = trimmedLine.match(
+                    /(?:dB|db|decibels?)\s*[:=]\s*(-?\d+(?:\.\d+)?)/i
+                );
+
+                if (!match) {
+                    return null;
+                }
+
+                const parsedValue = Number(match[1]);
+
+                return Number.isFinite(parsedValue)
+                    ? parsedValue
+                    : null;
+            }
+        }
+
+        // Reads dB values from the Arduino serial connection.
+        async function readArduinoData() {
+            // Decode bytes received from the serial port as text.
+            const decoder = new TextDecoderStream();
+
+            // Connect the serial stream to the text decoder.
+            const readableStream =
+                arduinoPort.readable.pipeThrough(decoder);
+
+            // Create a reader for the decoded stream.
+            arduinoReader = readableStream.getReader();
+
+            // Store incomplete serial data between reads.
+            let buffer = "";
+
+            try {
+                // Continue reading until the port is closed.
+                while (true) {
+                    // Read the next serial data chunk.
+                    const { value, done } =
+                        await arduinoReader.read();
+
+                    // Stop when the stream is finished.
+                    if (done) {
+                        break;
+                    }
+
+                    // Add the chunk to the buffer.
+                    buffer += value;
+
+                    // Split the buffer into complete lines.
+                    const lines = buffer.split(/\r?\n/);
+
+                    // Keep the incomplete final line for the next read.
+                    buffer = lines.pop();
+
+                    // Process every complete Arduino reading.
+                    for (const line of lines) {
+                        const decibels =
+                            parseArduinoReading(line);
+
+                        // Ignore invalid readings.
+                        if (decibels === null) {
+                            continue;
+                        }
+
+                        // Update only the Arduino meter.
+                        updateArduinoMeter(decibels);
+                    }
+                }
+            } finally {
+                // Release the reader when reading is complete.
+                arduinoReader.releaseLock();
+                arduinoReader = null;
+            }
+        }
+
+        // Connects to the Arduino over Web Serial.
+        async function connectArduino() {
+            // Check whether Web Serial is supported.
+            if (!("serial" in navigator)) {
+                setArduinoStatus(
+                    "Web Serial is not supported. Use Chrome or Edge.",
+                    "error"
+                );
+
+                return;
+            }
+
+            try {
+                // Ask the user to select the Arduino serial port.
+                arduinoPort =
+                    await navigator.serial.requestPort();
+
+                // Open the port at the Arduino baud rate.
+                await arduinoPort.open({ baudRate: 9600 });
+
+                // Update the connection interface.
+                connectArduinoButton.disabled = true;
+                setArduinoStatus(
+                    "Connected and receiving Arduino data.",
+                    "connected"
+                );
+
+                // Start reading Arduino dB values.
+                await readArduinoData();
+            } catch (error) {
+                // Report connection errors.
+                setArduinoStatus(
+                    `Connection failed: ${error.message}`,
+                    "error"
+                );
+
+                // Allow another connection attempt.
+                connectArduinoButton.disabled = false;
+            }
+        }
+
+        // Connect when the button is clicked.
+        connectArduinoButton.addEventListener(
+            "click",
+            connectArduino
+        );
+    </script>
+</body>
+</html>
