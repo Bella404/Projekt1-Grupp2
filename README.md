@@ -123,9 +123,12 @@ https://embed.figma.com/design/6gzGLba5JVLJqIqpJlTBsS/Prototype-sound-sensors-ar
 
 * Onsdag 2/12 - Diskussion om skisser/förslag på visualiseringar. 
 * Fredag 4/12 - Presentation av vilket bibliotek vi ska använda, hur vi tänker att visualiseringen ska se ut.
-* När sensorn har kommit - Börja programmera.
-*innan vi börjar programmera gränssnittet - Fatta beslut om hur slutliga produkten ska visualiseras. 
-* Fredag 11/12 -Presentation.
+
+* Onsdag 9/12 - Gruppen gör en presentation till fredag 11/12.
+* Torsdag 10/12 - Arbeta i grupp på plats på projektet. 
+* Fredag 11/12 -Presentation. Sensorn kommer!
+ 
+* Måndag 14/12 - Fortsatt jobb på projektet. Börja på slutpresentationen. 
 * Tisdag 15/12 - Projektet ska i stort sett vara klart.
 * Onsdag 16/12 - Sista chansen att fixa till grejer inför presentationen. 
 * Torsdag 17/12 - Slutpresentation.
