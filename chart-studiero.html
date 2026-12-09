@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studiero-kollen</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div style="max-width: 700px">
+    <canvas id="myChart"></canvas>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('myChart');
+
+    // Testdata: ljudnivå (dB) i biblioteket per timme, tre dagar
+    const matningar = [
+      { tid: '08:00', man: 34, ons: 38, fre: 32 },
+      { tid: '09:00', man: 40, ons: 45, fre: 36 },
+      { tid: '10:00', man: 47, ons: 52, fre: 41 },
+      { tid: '11:00', man: 52, ons: 58, fre: 44 },
+      { tid: '12:00', man: 58, ons: 64, fre: 50 },
+      { tid: '13:00', man: 61, ons: 66, fre: 53 },
+      { tid: '14:00', man: 55, ons: 60, fre: 47 },
+      { tid: '15:00', man: 50, ons: 55, fre: 42 },
+      { tid: '16:00', man: 45, ons: 48, fre: 38 },
+      { tid: '17:00', man: 40, ons: 43, fre: 35 },
+      { tid: '18:00', man: 36, ons: 39, fre: 31 }
+    ];
+
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: matningar.map(rad => rad.tid),
+        datasets: [
+          {
+            label: 'Måndag',
+            data: matningar.map(rad => rad.man),
+            borderColor: '#1565C0'
+          },
+          {
+            label: 'Onsdag',
+            data: matningar.map(rad => rad.ons),
+            borderColor: '#6A1B9A'
+          },
+          {
+            label: 'Fredag',
+            data: matningar.map(rad => rad.fre),
+            borderColor: '#00838F'
+          },
+          {
+            label: 'Gräns tyst (45 dB)',
+            data: matningar.map(() => 45),
+            borderColor: '#2E7D32',
+            borderDash: [6, 6],
+            pointRadius: 0,
+            borderWidth: 1
+          },
+          {
+            label: 'Gräns högljutt (60 dB)',
+            data: matningar.map(() => 60),
+            borderColor: '#C62828',
+            borderDash: [6, 6],
+            pointRadius: 0,
+            borderWidth: 1
+          }
+        ]
+      },
+      options: {
+        plugins: {
+          title: {
+            display: true,
+            text: 'Ljudnivå under veckan – Biblioteket'
+          }
+        },
+        scales: {
+          y: {
+            min: 20,
+            max: 80,
+            title: { display: true, text: 'Ljudnivå (dB)' }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
