@@ -14,7 +14,7 @@ Man skriver den med hakparenteser och skiljer värdena åt med kommatecken. Varj
 
 Arrayen går att ändra. Med `push` lägger man till något sist och med `pop` tar man bort det sista. Med `length` ser man hur många värden den har.
 
-Arrayer passar bra för listor. Men vill man beskriva en sak med olika egenskaper använder man ett objekt, och det ska min gruppkamrat berätta om.
+Arrayer passar bra för listor. För saker med olika egenskaper används objekt, se nedan.
 
 ### Object
 Object är även den en variabel som kan innehålla flera värden och existerar i RAM-minnet. Dock kan man här även inkludera object properties och object methods. Datan lagras i ett key: value format. 
