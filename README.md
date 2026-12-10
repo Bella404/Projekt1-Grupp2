@@ -119,18 +119,27 @@ Detta är en karta över de områden som har aktiva mätningar på hur ljudnivå
 Länk till prototyp i figma: 
 https://embed.figma.com/design/6gzGLba5JVLJqIqpJlTBsS/Prototype-sound-sensors-areas?node-id=0-1&embed-host=share
 
-## 7. Tidsplan
+## Tidsplan
 
 * Onsdag 2/12 - Diskussion om skisser/förslag på visualiseringar. 
 * Fredag 4/12 - Presentation av vilket bibliotek vi ska använda, hur vi tänker att visualiseringen ska se ut.
-
 * Onsdag 9/12 - Gruppen gör en presentation till fredag 11/12.
 * Torsdag 10/12 - Arbeta i grupp på plats på projektet. 
 * Fredag 11/12 -Presentation. Sensorn kommer!
- 
 * Måndag 14/12 - Fortsatt jobb på projektet. Börja på slutpresentationen. 
 * Tisdag 15/12 - Projektet ska i stort sett vara klart.
 * Onsdag 16/12 - Sista chansen att fixa till grejer inför presentationen. 
 * Torsdag 17/12 - Slutpresentation.
+
+## Motivering av designval
+
+### Responsivt gränsnitt
+Vi valde ett responsivt gränssnit för att vår hemsida ska anpassa sig till både dator- och mobilskärmar. Studenter som är på väg någonstans använder ofta mobilen medan om de ska planera sitt pluggande fram i tiden kan de kolla på en dator. Därför är det viktigt att hemsidan anpassar sig efter skärmens storlek.
+
+### Enkel och tydlig design
+Informationen på vår sida är uppdelad för att det ska vara tydligt om man ser den aktuella ljudnivån eller genomsnittet. Att blanda de på samma sida skulle kunna upplevas som förvirrande. Studenterna vill inte kolla på en sida för att sen behöva lista ut vad informationen betyder. 
+
+
+
 
 
