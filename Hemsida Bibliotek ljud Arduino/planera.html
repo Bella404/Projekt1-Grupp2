@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studiero-kollen – Planera ditt plugg</title>
+  <meta name="claude:search" content="Planeringssida för ljudnivå i ett bibliotek. Välj veckodag, så visar ett stapeldiagram i trafikljusfärger hur högljutt det förväntas vara varje timme, baserat på förra veckans mätningar. En tipsrad visar de bästa tiderna för tyst plugg.">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    html { color-scheme: light; }
+    body { background: #fff; color: #111; font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 12px; }
+    h1 { font-size: 24px; margin-bottom: 4px; }
+    .info { color: #555; font-size: 14px; margin-top: 0; }
+
+    /* Dagknappar */
+    .dagar { display: flex; gap: 6px; flex-wrap: wrap; margin: 16px 0; }
+    .dagar button {
+      flex: 1; padding: 10px 0; border: 1px solid #999; background: white;
+      border-radius: 8px; cursor: pointer; font-size: 16px;
+    }
+    .dagar button.vald { background: #222; color: white; border-color: #222; }
+
+    /* Tipsrutan */
+    .tips { background: #f2f7f2; border-radius: 10px; padding: 12px 14px; margin: 16px 0; line-height: 1.5; }
+    .tips strong { display: block; font-size: 17px; }
+  </style>
+</head>
+<body>
+
+  <h1>Planera ditt plugg – Biblioteket</h1>
+  <p class="info">Prognos utifrån förra veckans mätningar.</p>
+
+  <div class="dagar">
+    <button data-dag="0">Mån</button>
+    <button data-dag="1">Tis</button>
+    <button data-dag="2">Ons</button>
+    <button data-dag="3">Tor</button>
+    <button data-dag="4">Fre</button>
+  </div>
+
+  <div class="tips" id="tips"></div>
+
+  <canvas id="prognosChart"></canvas>
+
+  <p>🟢 Tyst (under 45 dB) &nbsp; 🟡 Mellan (45–60 dB) &nbsp; 🔴 Högljutt (över 60 dB)</p>
+  <p class="info">Testdata – byts mot sensorns mätningar.</p>
+
+  <script>
+    // ---------- TESTDATA: förra veckans ljudnivå (dB) per timme ----------
+    const dagNamn = ['måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag'];
+    const timmar  = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+
+    const forraVeckan = [
+      [34, 40, 47, 52, 58, 61, 55, 50, 45, 40, 36],   // måndag
+      [36, 43, 50, 55, 61, 63, 57, 52, 47, 42, 38],   // tisdag
+      [38, 45, 52, 58, 64, 66, 60, 55, 48, 43, 39],   // onsdag
+      [35, 41, 48, 53, 59, 62, 56, 51, 46, 41, 37],   // torsdag
+      [32, 36, 41, 44, 50, 53, 47, 42, 38, 35, 31]    // fredag
+    ];
+
+    // ---------- HJÄLPFUNKTIONER ----------
+    function farg(db) {
+      if (db < 45) return 'rgba(46, 125, 50, 0.8)';    // grön
+      if (db <= 60) return 'rgba(249, 168, 37, 0.8)';  // gul
+      return 'rgba(198, 40, 40, 0.8)';                 // röd
+    }
+
+    // ---------- STARTVÄRDEN ----------
+    const idag = new Date().getDay();                  // 0 = söndag, 1 = måndag ...
+    const nuTimme = new Date().getHours();
+    const idagIndex = idag >= 1 && idag <= 5 ? idag - 1 : -1;
+    let valdDag = idagIndex >= 0 ? idagIndex : 0;      // börja på dagens veckodag
+
+    // ---------- DIAGRAMMET ----------
+    const chart = new Chart(document.getElementById('prognosChart'), {
+      type: 'bar',
+      data: {
+        labels: [],
+        datasets: [{ data: [], borderWidth: 3, borderRadius: 4 }]
+      },
+      options: {
+        plugins: {
+          title: { display: true, text: '' },
+          legend: { display: false },
+          tooltip: { callbacks: { label: context => context.parsed.y + ' dB' } }
+        },
+        scales: {
+          y: { min: 20, max: 80, title: { display: true, text: 'Ljudnivå (dB)' } }
+        }
+      }
+    });
+
+    // ---------- UPPDATERA NÄR EN DAG VÄLJS ----------
+    function uppdatera() {
+      const data = forraVeckan[valdDag];
+      const arIdag = valdDag === idagIndex;
+
+      // Staplarna
+      chart.data.labels = timmar.map(t => arIdag && t === nuTimme ? 'Nu' : t + ':00');
+      chart.data.datasets[0].data = data;
+      chart.data.datasets[0].backgroundColor = data.map(db => farg(db));
+      chart.data.datasets[0].borderColor = timmar.map(t => arIdag && t === nuTimme ? 'black' : 'transparent');
+      chart.options.plugins.title.text = 'Prognos ' + dagNamn[valdDag];
+      chart.update();
+
+      // Tipset: tysta timmar (och bara kommande timmar om det är idag)
+      const tysta = timmar.filter((t, i) => data[i] < 45 && (!arIdag || t >= nuTimme));
+      const hogst = Math.max(...data);
+      const hogstTid = timmar[data.indexOf(hogst)];
+
+      document.getElementById('tips').innerHTML =
+        '<strong>' + (tysta.length > 0
+          ? '🟢 Bäst för tyst plugg: ' + tysta.map(t => t + ':00').join(', ')
+          : '🟡 Inga helt tysta tider kvar – välj en annan dag') + '</strong>' +
+        'Förra ' + dagNamn[valdDag] + ' var det mest högljutt kl. ' + hogstTid + ':00 (' + hogst + ' dB).';
+
+      // Markera vald dagknapp
+      document.querySelectorAll('.dagar button').forEach(knapp => {
+        knapp.classList.toggle('vald', Number(knapp.dataset.dag) === valdDag);
+      });
+    }
+
+    // ---------- KNAPPAR ----------
+    document.querySelectorAll('.dagar button').forEach(knapp => {
+      knapp.addEventListener('click', () => {
+        valdDag = Number(knapp.dataset.dag);
+        uppdatera();
+      });
+    });
+
+    uppdatera();   // rita första gången
+  </script>
+
+</body>
+</html>
