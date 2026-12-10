@@ -64,4 +64,46 @@ paprika: 'gul'
 });
 ```
 
+## Förutsättningarna för att använda Chartjs
+Bibliotek med kod kan förenkla och effektivisera processen. Idag tänker vi fokusera på Chartjs som är ett bibliotek för diagram. Vi går igenom vad man behöver göra innan man börjar använda det.
+
+### 1. Skapa en vanlig HTML-fil
+Den ska alltså se ut som det här exemplet.
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+```
+
+
+### 2. Lägg till en cdn-länk
+En Content Delivery Network länk är ett måste för att biblioteket ska fungera och gör det möjligt att snabbt få tillgång till innehållet i biblioteket. Länken nedan är en cdn-länk för Chartjs. 
+
+https://cdn.jsdelivr.net/npm/chart.js 
+
+Kopiera den och infoga den i din HTML-fil likt exemplet nedan i ```<head>```.
+```html
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+```
+
+### 3. Lägg till en canvas
+Canas kan översättas till målarduk och den behövs för att kunna visa diagrammet på. Canvas skapas med koden nedan som placeras i ```<body>```
+```html
+<div style="width: 500px; height: 200px">
+    <canvas id="myChart"></canvas>
+</div>
+```
+Storleken på canvasen kan ändras med ```<width>``` och ```<height>```.
+
+### 4. Hitta lämpligt diagram för ditt projekt i Chartjs
+
+Kopiera koden för ett passade diagram och lägg in det inom ```<script>```. Det behövs eftersom koden är javascript som ska in i en HTML-fil. 
 
