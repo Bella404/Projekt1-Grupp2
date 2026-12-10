@@ -107,3 +107,83 @@ Storleken på canvasen kan ändras med ```<width>``` och ```<height>```.
 
 Kopiera koden för ett passade diagram och lägg in det inom ```<script>```. Det behövs eftersom koden är javascript som ska in i en HTML-fil. 
 
+## Våra charts i Studiero-kollen
+
+Två sidor, två frågor. Båda använder samma trafikljus:
+
+🟢 under 45 dB · 🟡 45–60 dB · 🔴 över 60 dB
+
+| Fil | Typ | Frågan den svarar på |
+|---|---|---|
+| [`planera.html`](Hemsida%20Bibliotek%20ljud%20Arduino/planera.html) | Stapel (`bar`) | *När* är det lugnt en viss dag? |
+| [`hitta.html`](Hemsida%20Bibliotek%20ljud%20Arduino/hitta.html) | Bubbla (`bubble`) på kartan | *Var* är det lugnt just nu? |
+
+> Testdata tills sensorn är på plats.
+
+### Trafikljusfärg – en färg per stapel/bubbla
+
+```javascript
+function farg(db) {
+  if (db < 45) return 'green';   // tyst
+  if (db <= 60) return 'gold';   // mellan
+  return 'red';                  // högljutt
+}
+
+backgroundColor: data.map(db => farg(db))
+```
+
+### planera.html – prognos per timme
+
+Data: en array per dag (förra veckans mätningar).
+
+```javascript
+const timmar = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+const forraVeckan = [
+  [34, 40, 47, 52, 58, 61, 55, 50, 45, 40, 36],   // måndag
+  [36, 43, 50, 55, 61, 63, 57, 52, 47, 42, 38]    // tisdag ...
+];
+```
+
+Byta dag = byta data och uppdatera:
+
+```javascript
+chart.data.datasets[0].data = forraVeckan[valdDag];
+chart.update();
+```
+
+Bästa tider med `.filter()`:
+
+```javascript
+const tysta = timmar.filter((t, i) => data[i] < 45);   // [8, 9, 16, 17, 18]
+```
+
+### hitta.html – bubblor på bibliotekskartan
+
+En bubbla är `{ x, y, r }`. Här är x och y position på kartan i procent.
+
+```javascript
+data: platser.map(p => ({ x: p.x, y: p.y, r: 8 + (p.db - 30) / 3 }))
+```
+
+Lägg diagrammet ovanpå kartan med CSS:
+
+```css
+.karta   { position: relative; }
+.diagram { position: absolute; inset: 0; }   /* canvas över kartan */
+```
+
+Skala 0–100 utan axlar, 0 överst som i en bild:
+
+```javascript
+scales: {
+  x: { min: 0, max: 100, display: false },
+  y: { min: 0, max: 100, display: false, reverse: true }
+},
+layout: { autoPadding: false }   // annars hamnar bubblorna fel
+```
+
+Tystast först med `.sort()`:
+
+```javascript
+platser.sort((a, b) => a.db - b.db);
+```
