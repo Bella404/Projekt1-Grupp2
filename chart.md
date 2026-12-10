@@ -7,7 +7,11 @@ Dessa tre är olika data format som används i javascript. Det kan vara bra att 
 En array är ett sätt att spara flera värden i en och samma variabel. Den ligger i datorns arbetsminne, RAM, medan programmet körs.
 
 ```javascript
-let myArray = ['Gurka', 'Tomat', 'Paprika'];
+let myArray =
+['Gurka',
+'Tomat',
+'Paprika'
+];
 ```
 
 Man skriver den med hakparenteser och skiljer värdena åt med kommatecken. Varje värde har en plats, ett index, och man börjar räkna från noll. Så `myArray[0]` är gurka och `myArray[1]` är tomat.
