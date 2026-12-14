@@ -5,7 +5,7 @@ const char* ssid = "iPhone (7)";
 const char* password = "12345678";
 
 const char* mqtt_server = "test.mosquitto.org";
-const char* topic = "studiero/grupp2/ljud";
+const char* topic = "studierokollen";
 
 const int SENSOR = A0;   // sensorns OUT sitter i A0
 
