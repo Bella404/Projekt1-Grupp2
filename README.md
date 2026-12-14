@@ -139,7 +139,17 @@ Vi valde ett responsivt gränssnit för att vår hemsida ska anpassa sig till b�
 ### Enkel och tydlig design
 Informationen på vår sida är uppdelad för att det ska vara tydligt om man ser den aktuella ljudnivån eller genomsnittet. Att blanda de på samma sida skulle kunna upplevas som förvirrande. Studenterna vill inte kolla på en sida för att sen behöva lista ut vad informationen betyder. 
 
+## Material
+Allt material som vi har använt är listat nedan.
 
+## Förbättringsförslag 
+Följande punkter är sådan vi hade velat förbättra om vi haft mer tid och resurser.
+
+* Mäta på flera platser
+* Mäta under en längre period
+* Göra lådan med mätutrustning mer diskret
+* Anpassa efter funktionsnedsättningar
+* Göra den tillgänglig på fler språk
 
 
 
