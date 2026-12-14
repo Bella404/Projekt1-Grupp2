@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MQTT Subscriber</title>
+</head>
+<body>
+  <main>
+
+    <p id="status" role="status">Ansluter till MQTT-brokern...</p>
+    <p id="messages" aria-live="polite"></p>
+  </main>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script>
+    const brokerUrl = "wss://test.mosquitto.org:8081/mqtt";
+    const topic = "studierokollen";
+    const statusElement = document.getElementById("status");
+    const messagesElement = document.getElementById("messages");
+
+    const client = mqtt.connect(brokerUrl);
+
+    client.on("connect", () => {
+      statusElement.textContent = "" ;
+
+      client.subscribe(topic, (error) => {
+        if (error) {
+          statusElement.textContent = "Kunde inte prenumerera: " + error.message;
+        }
+      });
+    });
+
+    client.on("message", (receivedTopic, payload) => {
+      console.log(payload);
+      const item = document.createElement("li");
+      item.textContent = payload.toString();
+      messagesElement.prepend(item);
+    });
+
+    client.on("error", (error) => {
+      statusElement.textContent = "MQTT-fel: " + error.message;
+    });
+
+    client.on("reconnect", () => {
+      statusElement.textContent = "Anslutningen bröts. Försöker ansluta igen...";
+    });
+
+    client.on("close", () => {
+      statusElement.textContent = "Anslutningen till MQTT-brokern är stängd.";
+    });
+  </script>
+</body>
+</html>
