@@ -1,7 +1,8 @@
 #include <ESP8266WiFi.h>
 #include <PubSubClient.h>
 
-#include "secrets.h"   // wifi-namn och lösenord ligger i secrets.h
+const char* ssid = "MDU_guest";
+#include "secrets.h"   // lösenordet ligger i secrets.h
 
 const char* mqtt_server = "test.mosquitto.org";
 const char* topic = "studierokollen";
