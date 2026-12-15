@@ -140,7 +140,13 @@ Vi valde ett responsivt gränssnit för att vår hemsida ska anpassa sig till b�
 Informationen på vår sida är uppdelad för att det ska vara tydligt om man ser den aktuella ljudnivån eller genomsnittet. Att blanda de på samma sida skulle kunna upplevas som förvirrande. Studenterna vill inte kolla på en sida för att sen behöva lista ut vad informationen betyder. 
 
 ## Material
-Allt material som vi har använt är listat nedan.
+Allt material som vi har använt är listat nedan. 
+
+* Två ljudsensorer
+* Två mikrokontroller 
+* Två plastlådor med flera små hål + lock
+* Två strömsladdar
+* Självhäftande kardborreband
 
 ## Förbättringsförslag 
 Följande punkter är sådan vi hade velat förbättra om vi haft mer tid och resurser.
