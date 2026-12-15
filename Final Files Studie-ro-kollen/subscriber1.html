@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MQTT Subscriber</title>
+</head>
+<body>
+  <main>
+    <p id="status" role="status">Ansluter till MQTT-brokern...</p>
+
+    <h2>Latest MQTT value</h2>
+    <p id="latestValue" aria-live="polite">Waiting for data...</p>
+
+    <h2>Received messages</h2>
+    <ul id="messages" aria-live="polite"></ul>
+  </main>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script>
+    const brokerUrl = "wss://test.mosquitto.org:8081/mqtt";
+    const topic = "studierokollen";
+    const statusElement = document.getElementById("status");
+    const latestValue = document.getElementById("latestValue");
+    const messagesElement = document.getElementById("messages");
+
+    const client = mqtt.connect(brokerUrl);
+
+    client.on("connect", () => {
+      statusElement.textContent = "Connected" ;
+
+      client.subscribe(topic, (error) => {
+        if (error) {
+          statusElement.textContent = "Kunde inte prenumerera: " + error.message;
+        }
+      });
+    });
+
+    client.on("message", (receivedTopic, payload) => {
+      const rawValue = payload.toString();
+      const dbValue = getDbValue(rawValue);
+
+      if (dbValue === null) {
+          latestValue.textContent = `Received: ${rawValue}`;
+          return;
+      }
+
+      // Display the latest value received from the MQTT broker.
+      latestValue.textContent = `Arbetsplats syd: ${dbValue} dB`;
+
+      // Send the value to Map.html through localStorage.
+      localStorage.setItem(
+          "studierokollen-arbetsplats-syd",
+          JSON.stringify({
+              db: dbValue,
+              updatedAt: Date.now()
+          })
+      );
+
+      // Add the value to the received-message list.
+      const item = document.createElement("li");
+      item.textContent = `Arbetsplats syd: ${dbValue} dB`;
+      messagesElement.prepend(item);
+    });
+
+    function getDbValue(payload) {
+      // Supports a plain MQTT value, such as: 47
+      const plainValue = Number(payload.trim());
+
+      if (Number.isFinite(plainValue)) {
+          return plainValue;
+      }
+
+      // Supports JSON, such as: {"db":47}
+      try {
+          const data = JSON.parse(payload);
+          const jsonValue = Number(data.db);
+
+          return Number.isFinite(jsonValue) ? jsonValue : null;
+      } catch {
+          return null;
+      }
+    }
+
+    client.on("error", (error) => {
+      statusElement.textContent = "MQTT-fel: " + error.message;
+    });
+
+    client.on("reconnect", () => {
+      statusElement.textContent = "Anslutningen bröts. Försöker ansluta igen...";
+    });
+
+    client.on("close", () => {
+      statusElement.textContent = "Anslutningen till MQTT-brokern är stängd.";
+    });
+  </script>
+</body>
+</html>
