@@ -60,9 +60,10 @@ void loop() {
   int niva = matLjud();          // tar 10 sekunder
 
   String farg;
-  if (niva < 5)       farg = "gron";
-  else if (niva < 20) farg = "gul";
-  else                farg = "rod";
+  // Gränser från test i rummet: högre värde = tystare
+  if (niva >= 93)      farg = "gron";   // 93-100
+  else if (niva >= 88) farg = "gul";    // 88-92
+  else                 farg = "rod";    // under 88
 
   String meddelande = String(niva) + "," + farg;
   client.publish(topic, meddelande.c_str());   // OUTPUT via MQTT
