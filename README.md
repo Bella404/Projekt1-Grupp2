@@ -59,17 +59,19 @@ Syftet med studierokollen är att snabbt visa för studenter vilken ljudnivå de
 * Mäter och visar inte hur många som befinner sig på platsen.
 
 ## Visualiseringar/gränssnitt 
-Ljudnivån ska visas på en webbsida på ett så enkelt sätt som möjligt. Studenterna ska lätt kunna förstå, utan att behöva tolka en massa siffror.
-Därför använder vi samma princip som ett trafikljus:
+Ljudnivån ska visas på en webbsida med diagram och visualiseringar. Studenterna ska lätt kunna förstå, utan att behöva tolka en massa siffror.
+Vi använder samma princip som ett trafikljus eftersom de färgerna är en befäst modell i samhället för en skala från bra(grön) till dåligt(röd).
 
-🟢 **Grönt (under 45 dB):** Det är lugnt och tyst. Det passar bra för den som vill plugga ostört och koncentrera sig.
+🟢 **Grönt:** Det är lugnt och tyst. Det passar bra för den som vill plugga ostört och koncentrera sig.
 
-🟡 **Gult (45–60 dB):** Det är lite mer ljud. Folk kanske pratar eller arbetar i grupper. Platsen kan därför passa bättre för grupparbete.
+🟡 **Gult:** Det är lite mer ljud. Folk kanske pratar eller arbetar i grupper. Platsen kan därför passa bättre för grupparbete.
 
-🔴 **Rött (över 60 dB):** Här är det ganska högljutt. Om man behöver lugn och ro kan det vara bättre att välja en annan studieplats.
+🔴 **Rött:** Här är det ganska högljutt. Om man behöver lugn och ro kan det vara bättre att välja en annan studieplats.
 
 ### Bibliotek vi kommer använda under projektet: 
 * Chart.js
+* Johan Sundströms github repo: MQTT-subscriber
+* 
 
 ### Förslag 1 (Alice):
 En karta över biblioteket med olika cirklar som visar studieplatser där ljudnivån mäts. Dessa byter färg efter aktuell ljudnivå på platsen. Detta för att visa för studenter hur ljudnivån är på olika platser och därigenom får de kunskap om vilken plats som passar dem.  
@@ -124,11 +126,11 @@ https://embed.figma.com/design/6gzGLba5JVLJqIqpJlTBsS/Prototype-sound-sensors-ar
 * Onsdag 2/12 - Diskussion om skisser/förslag på visualiseringar. 
 * Fredag 4/12 - Presentation av vilket bibliotek vi ska använda, hur vi tänker att visualiseringen ska se ut.
 * Onsdag 9/12 - Gruppen gör en presentation till fredag 11/12.
-* Torsdag 10/12 - Arbeta i grupp på plats på projektet. 
-* Fredag 11/12 -Presentation. Sensorn kommer!
-* Måndag 14/12 - Fortsatt jobb på projektet. Börja på slutpresentationen. 
-* Tisdag 15/12 - Projektet ska i stort sett vara klart.
-* Onsdag 16/12 - Sista chansen att fixa till grejer inför presentationen. 
+* Torsdag 10/12 - Arbeta i grupp på plats på projektet, skriva mqtt-protokoll och programmera gränssnitt. 
+* Fredag 11/12 -Presentation av hur chartjs används bland annat.
+* Måndag 14/12 - Fortsatt jobb på projektet. Börja på slutpresentationen. Sensorn är på plats, börja bygga in den i lådan.
+* Tisdag 15/12 - Alla delar i projektet kopplas samman. Bygget av lådan slutförs. Dela upp vem som säger vad i slutpresentationen.
+* Onsdag 16/12 - Sista chansen att fixa till grejer inför presentationen. Öva inför slutpresentation.
 * Torsdag 17/12 - Slutpresentation.
 
 ## Motivering av designval
@@ -136,16 +138,22 @@ https://embed.figma.com/design/6gzGLba5JVLJqIqpJlTBsS/Prototype-sound-sensors-ar
 ### Responsivt gränsnitt
 Vi valde ett responsivt gränssnit för att vår hemsida ska anpassa sig till både dator- och mobilskärmar. Studenter som är på väg någonstans använder ofta mobilen medan om de ska planera sitt pluggande fram i tiden kan de kolla på en dator. Därför är det viktigt att hemsidan anpassar sig efter skärmens storlek.
 
+### Mjuka färger
+Vi valde mjuka och nedtonade färger för att sidan ska upplevas som lugn. Stressade studenter vill inte mötas av starka och skrikiga färger när de letar efter en lugn studieplats. 
+
 ### Enkel och tydlig design
 Informationen på vår sida är uppdelad för att det ska vara tydligt om man ser den aktuella ljudnivån eller genomsnittet. Att blanda de på samma sida skulle kunna upplevas som förvirrande. Studenterna vill inte kolla på en sida för att sen behöva lista ut vad informationen betyder. 
+
+### Från grön till röd i diagram och visualiseringar
+Skalan från grön till röd är en befäst modell i samhället som representerar att något går från bra till dåligt. Därför blir det enkelt att se var det är tyst när det finns gröna punkter på kartan och lika så med högljutt och rött.
 
 ## Material
 Allt material som vi har använt är listat nedan. 
 
-* Två ljudsensorer
-* Två mikrokontroller 
-* Två plastlådor med flera små hål + lock
-* Två strömsladdar
+* Ljudsensor
+* Mikrokontroller 
+* Plastlåda med flera små hål i + lock
+* Strömsladd
 * Självhäftande kardborreband
 
 ## Förbättringsförslag 
