@@ -7,8 +7,7 @@ Vi kallar vårt projekt **Studiero-kollen**. Det handlar om något som jag tror 
 Så vi började fundera: **Tänk om man kunde se hur lugnt det är på en studieplats innan man ens går dit?**
 
 ### Hur fungerar det?
-
-Vi vill placera små ljudsensorer på olika studieplatser i biblioteket på MDU i Eskilstuna. En ljudsensor mäter hur högt eller lågt ljudet är. Ljudnivån mäts i **decibel (dB)**. Ju högre värde, desto högre är ljudnivån. En viktig sak är att sensorn inte ska spela in vad människor säger. Den ska bara mäta ljudnivån, inte själva samtalen. Ljudsensorerna kopplas till en microcontroller som skickas värdena från sensorn till vår hemsida via mqtt-protokoll. 
+Vi placerar små ljudsensorer på olika studieplatser i biblioteket på MDU i Eskilstuna. En ljudsensor mäter hur högt eller lågt ljudet är. En viktig sak är att sensorn inte ska spela in vad människor säger. Den ska bara mäta ljudnivån, inte själva samtalen. Ljudsensorerna kopplas till en microcontroller som skickas värdena från sensorn till vår hemsida via mqtt-protokoll. 
 
 [Länk till sensorn](https://www.amazon.se/-/en/Youmile-Microphone-Sensitivity-Detection-Arduino/dp/B087R83YGB/ref=sr_1_2?crid=3I2ZWGUKWII18&dib=eyJ2IjoiMSJ9.AVZoq8S53bai2Dsq5RT63EM6lL_0rB8aSf-MNRu1NVZ7X38Fy-cSSIhD9jIwaWPfAlR3W6enAvEZh9B4jMOf_2N_iAWwhm2HH3OWTBu_4XIEI8flaEFH1VtrUQDJYSY5hU608vpvu9GXg8Dua3JOVZ35F10HQGOEbDF7o_K7N6HBMl0mw9O_hWSMmdjayizDQH2wlWeqwuew-6gjQI8c4_rEx4WhJSx6XuFPvmUGkZFVK3FFdlP0fgy_19SCtForVvT3jsRItBGcgzZSyF1HNMTA1dtkWf6uiNocQWQ7blE.Bwm_LsnU4Ym782CulaKktGjdSAzbIqFIJcCRDsH_C-s&dib_tag=se&keywords=ljud+sensor+arduino&qid=1795763441&sprefix=ljud+sensor+arduino%2Caps%2C166&sr=8-2)
 
@@ -25,8 +24,8 @@ Kunskap uppstår hos en person när den kan förstå och ta till sig information
 
 Vi skiljer på *data*, *information* och *kunskap*. Projektet bygger på en kedja mellan de tre:
 
-1. **Data:** Sensorn ger bara råa siffror, till exempel *52 dB*. Ensamt säger värdet inte så mycket.
-2. **Information:** När siffran blir en färg får den betydelse: *"Biblioteket plan 2 är gult just nu."* Det är användbart, men gäller bara i stunden.
+1. **Data:** Sensorn ger bara råa siffror som ensamt inte säger någonting.
+2. **Information:** När siffran blir en färg på en karta får den en betydelse. Det är användbart eftersom hälper studenter att hitta en lugn plats.
 3. **Kunskap:** Den riktiga kunskapen uppstår när värdena sparas över tid och visas i diagrammet. Då syns mönster, till exempel att biblioteket är lugnt på förmiddagen men högljutt efter lunch. Studenten vet då inte bara *var* utan också *när* det passar att plugga, och kan planera efter det.
 4. **Beslut:** Studenten kan välja den studieplats och den tid som passar hens behov.
 
