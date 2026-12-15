@@ -37,7 +37,7 @@ Kort sagt: från en siffra, till en färg, till ett mönster och till slut ett b
 * **Användare:** Studenter på MDU som söker en lugn studieplats inför eget plugg eller grupparbete.
 * **Behov:** Vill snabbt se var det är ledigt och tyst utan att behöva gå runt i hela byggnaden eller tolka svåra siffror.
 * **Hur användaren påverkar vår design:**
-  * Eftersom användaren vill ha svar på några sekunder använder vi **tydliga färgblock (grönt/gult/rött)** och stora ikoner i stället för bara råa decibelsiffror.
+  * Eftersom användaren vill ha svar på några sekunder använder vi **tydliga färgblock (grönt/gult/rött)** och stora ikoner i stället för bara råa siffror.
   * Vi lägger till en enkel rekommendation i text (t.ex. *"Just nu: Lugnt i Biblioteket plan 2"*).
 
 ## Kontextanalys
@@ -53,8 +53,7 @@ Syftet med studierokollen är att snabbt visa för studenter vilken ljudnivå de
 ## Avgränsningar 
 * Mäter och visar endast studieplatser i biblioteket på MDU Eskilstuna våning 2.
 * Ljudnivån visas genom färger, grön, orange och röd.
-* Mäter ljudnivån.
-* Spelar inte in ljud.
+* Mäter ljudnivån, spelar inte in ljud.
 * Mäter och visar inte hur många som befinner sig på platsen.
 
 ## Visualiseringar/gränssnitt 
@@ -70,11 +69,10 @@ Vi använder samma princip som ett trafikljus eftersom de färgerna är en befä
 ### Bibliotek vi kommer använda under projektet: 
 * Chart.js
 * Johan Sundströms github repo: MQTT-subscriber
-* 
 
 ### Förslag 1 (Alice):
 En karta över biblioteket med olika cirklar som visar studieplatser där ljudnivån mäts. Dessa byter färg efter aktuell ljudnivå på platsen. Detta för att visa för studenter hur ljudnivån är på olika platser och därigenom får de kunskap om vilken plats som passar dem.  
-![](https://github.com/Bella404/Projekt1-Grupp2/blob/409af938099a2eee9063316bd529013e890532c0/20261130_134315.jpg)
+<img src="20261130_134315.jpg" width="400">
 
 ### Förslag 2 (Ramin):
 En avskalad visualisering i både webb- och appformat med fokus på mycket information och minimalt med brus. Studenten ser direkt aktuell ljudnivå i dB, en kort rekommendation (*"Lugnt just nu – bra för djupfokus"*) samt dagens historik per timme i ett stapeldiagram (Chart.js) med en tydlig gränslinje vid 60 dB.
@@ -154,6 +152,8 @@ Allt material som vi har använt är listat nedan.
 * Plastlåda med flera små hål i + lock
 * Strömsladd
 * Självhäftande kardborreband
+
+<img src="bild.projekt.jfif" width="350">
 
 ## Förbättringsförslag 
 Följande punkter är sådan vi hade velat förbättra om vi haft mer tid och resurser.
