@@ -1,0 +1,4 @@
+## How to use
+1. files may need to get a corrected directory for communication depending on device
+2. Files need MQTT mosquitto to function with arduino
+3. Arduino publisher must exist. May need to change names on files to work depending on your device files.
