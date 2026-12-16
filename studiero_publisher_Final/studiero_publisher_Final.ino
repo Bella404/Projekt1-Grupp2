@@ -1,8 +1,8 @@
 #include <ESP8266WiFi.h>
 #include <PubSubClient.h>
 
-const char* ssid = "NES";
-const char* password = "Chilli9812!";   // lösenordet ligger i secrets.h
+const char* ssid = "ssid.net"; // Skriv in ssid
+const char* password = "*****";   // skriv in giltigt lösenord
 
 const char* mqtt_server = "test.mosquitto.org";
 const char* topic = "studierokollen";
